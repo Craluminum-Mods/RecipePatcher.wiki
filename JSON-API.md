@@ -160,7 +160,7 @@ If not set, typed recipes with output code like `"game:table-{wood}"` won't work
 
 
 #### Attributes (_JsonObject_)
-Applies patch to matched ingredients that match attributes. For example:
+Applies patch only to ingredient that matches attributes. For example:
 ```json
 "attributes": { "type": "normal-generic" }
 ```
