@@ -116,7 +116,7 @@ Changes attributes of output. For example:
 
 
 #### RecipeGroup (_int_)
-Changes recipe group of output. For example:
+Changes recipe group of recipe. For example:
 ```json
 "recipeGroup": 2
 ```
