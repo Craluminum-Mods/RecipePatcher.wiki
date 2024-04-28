@@ -50,7 +50,7 @@ Available types: `Replace`, `Copy`, `CopyReplaceIngredients`. For example:
 #### Conditions (_PatchCondition[]_)
 You need code for this to work.
 
-Applies patch if all config values set by code in `api.World.Config` were matched. For example:
+Applies patch only if all config values in world config were matched. For example:
 ```json
 "conditions": [{ "when": "SomethingEnabled", "isValue": "true" }]
 ```
@@ -85,6 +85,48 @@ Changes output code to new code. For example:
 "OutputCodeNew": "modid:bed-{wood}-head-north",
 ```
 In this example I used {wood}, because some ingredients have `"name": "wood"` property
+
+
+#### Quantity (_int_)
+Applies patch only when output quantity is matched. For example:
+```json
+"quantity": 1
+```
+
+
+#### QuantityNew (_int_)
+Changes quantity of output. For example:
+```json
+"quantityNew": 4
+```
+
+
+#### Attributes (_JsonObject_)
+Applies patch only when attributes of output are matched. For example:
+```json
+"attributes": { "type": "normal-generic" }
+```
+
+
+#### AttributesNew (_JsonObject_)
+Changes attributes of output. For example:
+```json
+"attributesNew": { "wood": "purpleheart" }
+```
+
+
+#### RecipeGroup (_int_)
+Changes recipe group of output. For example:
+```json
+"recipeGroup": 2
+```
+
+
+
+
+
+
+
 
 > todo
 #### Ingredients (_IngredientPatch[]_)
