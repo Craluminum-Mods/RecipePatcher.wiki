@@ -9,10 +9,6 @@ There are currently three types of patches, each of them have their specific rea
 - `Copy` - copies original recipe and then replaces ingredients and output.
 - `CopyReplaceIngredients` - copies original recipe and then replaces ingredients, but without changing output.
 
-##### Load order: "Replace" patches applied first, "Copy" patches are applied last.
-
-##### IngredientCode: 
-##### IngredientCode: 
-##### IngredientCode: 
-##### IngredientCode: 
-##### IngredientCode: 
+-----
+##### Load order
+"Replace" patches applied first, "Copy" patches are applied last.
