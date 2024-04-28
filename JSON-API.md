@@ -13,6 +13,10 @@ There are currently three types of patches, each of them have their specific rea
 - `Copy` - copies original recipe and then replaces ingredients and output.
 - `CopyReplaceIngredients` - copies original recipe and then replaces ingredients, but without changing output.
 
+When all patches are applied, it will write log to `server-main.txt`, for example:
+```txt
+28.4.2024 11:04:24 [Notification] [Recipe Patcher] RecipePatch Loader: completed in 131 ms, 516 patches total, successfully replaced 61 recipes, successfully created 183 recipes, unmet conditions on 322 patches
+```
 
 ##### Load order
 `Replace` patches applied first, `Copy` patches applied last.
@@ -122,14 +126,36 @@ Changes recipe group of recipe. For example:
 ```
 
 
-
-
-
-
-
-
-> todo
 #### Ingredients (_IngredientPatch[]_)
+Applies patch only to ingredients which `code` matches `IngredientCode`.
 
 
-#####
+#### IngredientCode (_string_)
+Applies patch to ingredient only when ingredient code is matched. Supports wildcards and regex. For example:
+```json
+"ingredientCode": "log-placed-oak-ud"
+```
+Example for wildcard:
+```json
+"ingredientCode": "log-*"
+```
+
+
+#### Code (_string_)
+> Will be marked as obsolete and renamed to `IngredientCodeNew` in the future
+
+Changes ingredient code to new code. If not set, `IngredientCode` will be used instead. For example:
+```json
+"ingredientCode": "log-placed-*-ud"
+```
+
+
+#### Name (_string_)
+Changes `Name` property in ingredient to new name.
+
+If not set, typed recipes with output code like `"game:table-{wood}"` won't work. For example:
+```json
+"name": "wood"
+```
+
+
