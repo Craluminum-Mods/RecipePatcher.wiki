@@ -23,17 +23,13 @@ There are currently three types of patches, each of them have their specific rea
 #### Enabled (_bool_)
 If set to `false`, patch won't be applied. For example:
 ```json
-{
-    "enabled": false
-}
+"enabled": false
 ```
 
 #### Type (_EnumRecipePatchType_)
 Available types: `Replace`, `Copy`, `CopyReplaceIngredients`. For example:
 ```json
-{
-    "type": "Replace"
-}
+"type": "Replace"
 ```
 
 #### Conditions (_PatchCondition[]_)
@@ -41,23 +37,17 @@ You need code for this to work.
 
 Applies patch if all config values set by code in `api.World.Config` were matched. For example:
 ```json
-{
-    "conditions": [{ "when": "SomethingEnabled", "isValue": "true" }]
-}
+"conditions": [{ "when": "SomethingEnabled", "isValue": "true" }]
 ```
 
 #### DependsOn (_PatchModDependence[]_)
 Applies patch only when specific mods are loaded / not loaded. For example:
 ```json
-{
-    "dependsOn": [{ "modid": "wildcrafttree" }]
-}
+"dependsOn": [{ "modid": "wildcrafttree" }]
 ```
 Example for not loaded mod:
 ```json
-{
-    "dependsOn": [{ "modid": "wildcrafttree", "invert": true }]
-}
+"dependsOn": [{ "modid": "wildcrafttree", "invert": true }]
 ```
 
 
