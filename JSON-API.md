@@ -17,6 +17,18 @@ There are currently three types of patches, each of them have their specific rea
 ##### Load order
 `Replace` patches applied first, `Copy` patches applied last.
 
+Example:
+```json
+{
+    "type": "Copy",
+    "conditions": [{ "when": "VanillaVariants_ArmorStand_Enabled", "isValue": "true" }],
+    "dependsOn": [{ "modid": "wildcrafttree" }],
+    "outputCode": "armorstand",
+    "outputCodeNew": "wildcrafttree:armorstand-{wood}",
+    "ingredients": [{ "ingredientCode": "plank-*", "Code": "wildcrafttree:plank-*", "Name": "wood", "SkipVariants": ["oak"] }]
+}
+```
+
 
 ### Patch Properties
 
@@ -73,3 +85,9 @@ Changes output code to new code. For example:
 "OutputCodeNew": "modid:bed-{wood}-head-north",
 ```
 In this example I used {wood}, because some ingredients have `"name": "wood"` property
+
+> todo
+#### Ingredients (_IngredientPatch[]_)
+
+
+#####
