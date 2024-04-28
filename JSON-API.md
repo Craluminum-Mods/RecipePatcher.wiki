@@ -27,11 +27,13 @@ If set to `false`, patch won't be applied. For example:
 "enabled": false
 ```
 
+
 #### Type (_EnumRecipePatchType_)
 Available types: `Replace`, `Copy`, `CopyReplaceIngredients`. For example:
 ```json
 "type": "Replace"
 ```
+
 
 #### Conditions (_PatchCondition[]_)
 You need code for this to work.
@@ -40,6 +42,7 @@ Applies patch if all config values set by code in `api.World.Config` were matche
 ```json
 "conditions": [{ "when": "SomethingEnabled", "isValue": "true" }]
 ```
+
 
 #### DependsOn (_PatchModDependence[]_)
 Applies patch only when specific mods are loaded / not loaded. For example:
@@ -52,4 +55,21 @@ Example for not loaded mod:
 ```
 
 
+#### OutputCode (_string_)
+Applies patch only when output code is matched. Supports wildcards and regex. For example:
+```json
+"OutputCode": "bed-wood-head-north"
+```
+Example for wildcard:
+```json
+"OutputCode": "log-*"
+```
 
+
+#### OutputCodeNew (_string_)
+Changes output code to new code. For example:
+```json
+"OutputCode": "bed-wood-head-north",
+"OutputCodeNew": "modid:bed-{wood}-head-north",
+```
+In this example I used {wood}, because some ingredients have `"name": "wood"` property
