@@ -8,6 +8,8 @@ Recipe Patcher is server-side dependency, which means that it should be installe
 ### Patches
 Recipe Patcher implements its own patching system. Any recipe can be patched (at the moment only grid recipes are supported!)
 
+Patches are loaded from `modid:config/recipepatches` folder
+
 There are currently three types of patches, each of them have their specific reasons to be used:
 - `Replace` - replaces ingredients without changing output.
 - `Copy` - copies original recipe and then replaces ingredients and output.
