@@ -131,7 +131,7 @@ Applies patch only to ingredients which `code` matches `IngredientCode`.
 
 
 #### IngredientCode (_string_)
-Applies patch to ingredient only when ingredient code is matched. Supports wildcards and regex. For example:
+Applies patch only to ingredients that match code. Supports wildcards and regex. For example:
 ```json
 "ingredientCode": "log-placed-oak-ud"
 ```
@@ -144,14 +144,14 @@ Example for wildcard:
 #### Code (_string_)
 > Will be marked as obsolete and renamed to `IngredientCodeNew` in the future
 
-Changes ingredient code to new code. If not set, `IngredientCode` will be used instead. For example:
+Changes matched ingredient code to new code. If not set, `IngredientCode` will be used instead. For example:
 ```json
 "ingredientCode": "log-placed-*-ud"
 ```
 
 
 #### Name (_string_)
-Changes `Name` property in ingredient to new name.
+Changes `Name` property in matched ingredient to new name.
 
 If not set, typed recipes with output code like `"game:table-{wood}"` won't work. For example:
 ```json
@@ -159,3 +159,29 @@ If not set, typed recipes with output code like `"game:table-{wood}"` won't work
 ```
 
 
+#### Attributes (_JsonObject_)
+Applies patch to matched ingredients that match attributes. For example:
+```json
+"attributes": { "type": "normal-generic" }
+```
+
+
+#### AttributesNew (_JsonObject_)
+Changes attributes of matched ingredient. For example:
+```json
+"attributesNew": { "wood": "purpleheart" }
+```
+
+
+#### AllowedVariants (_string[]_)
+Sets `AllowedVariants` of matched ingredient, used in tandem with `Name` and typed `OutputCodeNew`. For example:
+```json
+"allowedVariants": ["acacia", "maple", "pine"]
+```
+
+
+#### SkipVariants (_string[]_)
+Sets `SkipVariants` of matched ingredient, used in tandem with `Name` and typed `OutputCodeNew`. For example:
+```json
+"skipVariants": ["oak"]
+```
