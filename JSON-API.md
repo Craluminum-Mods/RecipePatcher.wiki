@@ -8,7 +8,7 @@ Recipe Patcher is server-side dependency, which means that it should be installe
 ### Patches
 Recipe Patcher implements its own patching system. Any recipe can be patched (at the moment only grid recipes are supported!)
 
-Patches are loaded from `assets/<modid>/config/recipepatches` folder. [Example](https://github.com/Craluminum-Mods/VanillaVariants/tree/main/resources/assets/vanvar/config/recipepatches).
+Patches are loaded from `assets/<modid>/config/recipepatches` folder. [Example](https://github.com/Craluminum-Mods/VanillaVariants/tree/main/VanillaVariants/assets/vanvar/config/recipepatches).
 
 There are currently three types of patches, each of them have their specific reasons to be used:
 - `Replace` - replaces ingredients without changing output.
